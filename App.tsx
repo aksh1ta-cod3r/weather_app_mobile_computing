@@ -16,6 +16,7 @@ import { DailyForecastList } from './src/components/DailyForecastList';
 import { HourlyForecastList } from './src/components/HourlyForecastList';
 import { useLocation } from './src/hooks/useLocation';
 import { useWeather } from './src/hooks/useWeather';
+import { getBackground } from './src/theme/backgrounds';
 import { colors } from './src/theme/colors';
 import type { City } from './src/types/weather';
 
@@ -24,6 +25,7 @@ export default function App() {
   const location = useLocation(setCity);
   const { locate } = location;
   const { weather, loading, error, reload } = useWeather(city);
+  const background = getBackground(weather?.current);
 
   // Ask for the user's location once, when the app opens.
   useEffect(() => {
@@ -36,7 +38,12 @@ export default function App() {
   }
 
   return (
-    <View style={styles.screen}>
+    <View
+      style={[
+        styles.screen,
+        { backgroundColor: background.color, backgroundImage: background.gradient },
+      ]}
+    >
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -81,11 +88,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-    backgroundImage: colors.gradient,
-  },
+  screen: { flex: 1 },
   content: { paddingTop: 70, paddingHorizontal: 24, paddingBottom: 50, gap: 8 },
   error: { color: colors.error },
 });

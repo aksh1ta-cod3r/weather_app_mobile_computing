@@ -1,4 +1,4 @@
-/** Broad groups; later these choose the icon and background. */
+/** Broad groups that choose the icon and background. */
 export type WeatherCondition =
   | 'clear'
   | 'partlyCloudy'
